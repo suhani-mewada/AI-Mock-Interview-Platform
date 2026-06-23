@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Questions</title>
+</head>
+<body>
+
+    <h1>Interview Questions</h1>
+
+    <form action="/evaluate" method="POST">
+
+        {% for q in questions %}
+
+            <h3>{{ q }}</h3>
+
+            <input
+                type="hidden"
+                name="question{{ loop.index }}"
+                value="{{ q }}"
+            >
+
+            <textarea
+                name="answer{{ loop.index }}"
+                rows="5"
+                cols="80"
+                required>
+            </textarea>
+
+            <br><br>
+
+        {% endfor %}
+
+        <button type="submit">
+            Submit Answers
+        </button>
+
+    </form>
+
+</body>
+</html>

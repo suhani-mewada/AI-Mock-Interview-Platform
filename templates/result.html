@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Feedback</title>
+</head>
+<body>
+
+    <h1>Interview Feedback</h1>
+
+    {% for item in results %}
+
+        <hr>
+
+        <h3>Question</h3>
+        <p>{{ item.question }}</p>
+
+        <h3>Your Answer</h3>
+        <p>{{ item.answer }}</p>
+
+        <h3>AI Feedback</h3>
+        <pre>{{ item.feedback }}</pre>
+
+    {% endfor %}
+
+</body>
+</html>
