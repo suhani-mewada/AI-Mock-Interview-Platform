@@ -1,8 +1,15 @@
 from google import genai
 import time
+import os 
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+print("API KEY =", os.getenv("GEMINI_API_KEY"))
 
 client = genai.Client(
-    api_key="GEMINI KEY"
+    api_key=os.getenv("GEMINI_API_KEY")
 )
 
 def generate_questions(resume_text):

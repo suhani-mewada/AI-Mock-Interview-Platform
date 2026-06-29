@@ -1,16 +1,265 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>AI Mock Interview</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Mock Interview Platform</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+
+            background:#f5f7fb;
+
+        }
+
+        header{
+
+            background:linear-gradient(135deg,#4CAF50,#2196F3);
+            color:white;
+            text-align:center;
+            padding:40px;
+
+        }
+
+        header h1{
+
+            font-size:40px;
+            margin-bottom:10px;
+
+        }
+
+        header p{
+
+            font-size:18px;
+
+        }
+
+        .dashboard{
+
+            width:90%;
+            margin:40px auto;
+
+            display:flex;
+            justify-content:center;
+            gap:25px;
+            flex-wrap:wrap;
+
+        }
+
+        .card{
+
+            background:white;
+            width:220px;
+            padding:25px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+            transition:.3s;
+
+        }
+
+        .card:hover{
+
+            transform:translateY(-8px);
+
+        }
+
+        .card h2{
+
+            font-size:35px;
+            color:#2196F3;
+
+        }
+
+        .card p{
+
+            margin-top:10px;
+            color:#555;
+
+        }
+
+        .upload-box{
+
+            width:600px;
+            max-width:90%;
+            margin:40px auto;
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+            text-align:center;
+
+        }
+
+        .upload-box h2{
+
+            margin-bottom:25px;
+
+        }
+
+        input[type=file]{
+
+            margin:20px;
+
+        }
+
+        button{
+
+            background:#4CAF50;
+            color:white;
+            border:none;
+            padding:15px 35px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:18px;
+            transition:.3s;
+
+        }
+
+        button:hover{
+
+            background:#388E3C;
+
+        }
+
+        .buttons{
+
+            margin-top:30px;
+
+        }
+
+        .history-btn{
+
+            text-decoration:none;
+            background:#2196F3;
+            color:white;
+            padding:15px 25px;
+            border-radius:8px;
+            margin-left:10px;
+
+        }
+
+        .history-btn:hover{
+
+            background:#1976D2;
+
+        }
+
+        footer{
+
+            text-align:center;
+            padding:25px;
+            color:#666;
+            margin-top:40px;
+
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-    <h1>AI Mock Interview Platform</h1>
+<header>
 
-    <form action="/upload" method="POST" enctype="multipart/form-data">
-        <input type="file" name="resume" required>
-        <button type="submit">Upload Resume</button>
-    </form>
+<h1>🤖 AI Mock Interview Platform</h1>
+
+<p>
+Practice Technical & HR Interviews with Artificial Intelligence
+</p>
+
+</header>
+
+
+<div class="dashboard">
+
+<div class="card">
+
+<h2>{{ stats.total_interviews }}</h2>
+
+<p>Total Interviews</p>
+
+</div>
+
+<div class="card">
+
+<h2>{{ stats.total_questions }}</h2>
+
+<p>Questions Answered</p>
+
+</div>
+
+<div class="card">
+
+<h2>{{ stats.highest_score }}/10</h2>
+
+<p>Highest Score</p>
+
+</div>
+
+<div class="card">
+
+<h2>{{ stats.average_score }}</h2>
+
+<p>Average Score</p>
+
+</div>
+
+</div>
+
+
+
+<div class="upload-box">
+
+<h2>Upload Your Resume</h2>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+<input
+type="file"
+name="resume"
+accept=".pdf,.docx"
+required>
+
+<br>
+
+<button type="submit">
+
+🚀 Start AI Interview
+
+</button>
+
+</form>
+
+<div class="buttons">
+
+<a href="/history" class="history-btn">
+
+📜 View Interview History
+
+</a>
+
+</div>
+
+</div>
+
+
+<footer>
+
+© 2026 AI Mock Interview Platform | Developed by <b>Suhani Mewada</b>
+
+</footer>
 
 </body>
 </html>

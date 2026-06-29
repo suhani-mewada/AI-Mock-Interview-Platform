@@ -1,26 +1,243 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Interview Feedback</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Mock Interview Report</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f4f7fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            margin-top: 40px;
+        }
+
+        .card {
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .progress {
+            height: 20px;
+            border-radius: 20px;
+        }
+
+        .question-title {
+            color: #4b4b4b;
+            font-weight: 700;
+        }
+
+        .strength {
+            color: green;
+        }
+
+        .improve {
+            color: #d97706;
+        }
+
+        .feedback {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .action-buttons a {
+            margin: 10px;
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-    <h1>Interview Feedback</h1>
+    <div class="container">
 
-    {% for item in results %}
+        <!-- Header -->
 
-        <hr>
+        <div class="score-box mb-4">
 
-        <h3>Question</h3>
-        <p>{{ item.question }}</p>
+            <h1>🎯 AI Mock Interview Report</h1>
 
-        <h3>Your Answer</h3>
-        <p>{{ item.answer }}</p>
+            <h2>{{ overall_score }}%</h2>
 
-        <h3>AI Feedback</h3>
-        <pre>{{ item.feedback }}</pre>
+            <p>
+                Resume analyzed and interview completed successfully.
+            </p>
 
-    {% endfor %}
+        </div>
+
+        <!-- Performance -->
+
+        <div class="card p-4">
+
+            <h3>Overall Performance</h3>
+
+            <div class="mb-3">
+
+                <label>Technical Skills</label>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         style="width: {{ technical_score }}%;">
+
+                        {{ technical_score }}%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Communication</label>
+
+                <div class="progress">
+
+                    <div class="progress-bar bg-success"
+                         style="width: {{ communication_score }}%;">
+
+                        {{ communication_score }}%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Problem Solving</label>
+
+                <div class="progress">
+
+                    <div class="progress-bar bg-warning"
+                         style="width: {{ problem_score }}%;">
+
+                        {{ problem_score }}%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Questions -->
+
+        {% for item in evaluations %}
+
+        <div class="card p-4">
+
+            <h4 class="question-title">
+                Question {{ loop.index }}
+            </h4>
+
+            <p>
+                <b>Question:</b><br>
+                {{ item.question }}
+            </p>
+
+            <p>
+                <b>Your Answer:</b><br>
+                {{ item.answer }}
+            </p>
+
+            <h4>
+                Score:
+                <span class="badge bg-primary">
+                    {{ item.evaluation.score }}/10
+                </span>
+            </h4>
+
+            <h5 class="strength">
+                Strengths:
+            </h5>
+
+            <ul>
+
+                {% for s in item.evaluation.strengths %}
+
+                <li>✓ {{ s }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <h5 class="improve">
+                Improvements:
+            </h5>
+
+            <ul>
+
+                {% for i in item.evaluation.improvements %}
+
+                <li>→ {{ i }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <h5>
+                AI Feedback:
+            </h5>
+
+            <div class="feedback">
+
+                {{ item.evaluation.feedback }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <!-- Buttons -->
+
+        <div class="action-buttons">
+
+            <a href="{{ url_for('download_report') }}" class="btn btn-success btn-lg">
+                📄 Download Interview Report
+            </a>
+
+            <a href="/" class="btn btn-primary btn-lg">
+                🏠 Back to Home
+            </a>
+
+            <a href="/history" class="btn btn-dark btn-lg">
+                📜 Interview History
+            </a>
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>
