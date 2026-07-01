@@ -6,7 +6,10 @@ from utils.question_generator import generate_questions
 from utils.evaluator import evaluate_answer
 from database import get_latest_interview
 
+from database import get_user_results
 from pdf_report import generate_pdf
+from auth_utils import login_required
+from auth import auth
 
 
 from database import (
@@ -19,6 +22,8 @@ from database import (
 init_db()
 
 app = Flask(__name__)
+app.register_blueprint(auth)
+
 app.secret_key = "ai_mock_interview_secret"
 
 UPLOAD_FOLDER = "uploads"
@@ -39,9 +44,10 @@ def home():
 
 
 @app.route("/history")
+@login_required
 def history():
 
-    records = get_all_results()
+    records = get_user_results(session["user_id"])
 
     return render_template(
         "history.html",
@@ -147,10 +153,11 @@ def evaluate():
         print("Session after save:", dict(session))
 
         save_result(
+            session["user_id"],
             question,
             answer,
             score,
-            evaluation.get("feedback", "")
+            evaluation.get("feedback","")
         )
 
     overall_percentage = int((total_score / 50) * 100)

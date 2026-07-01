@@ -10,9 +10,25 @@ def init_db():
     cursor = conn.cursor()
 
     cursor.execute("""
-    CREATE TABLE IF NOT EXISTS interviews (
+        CREATE TABLE IF NOT EXISTS users(
 
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        name TEXT NOT NULL,
+
+        email TEXT UNIQUE NOT NULL,
+
+        password TEXT NOT NULL
+
+    )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS interviews(
+
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        user_id INTEGER,
 
         question TEXT,
 
@@ -20,7 +36,9 @@ def init_db():
 
         score INTEGER,
 
-        feedback TEXT
+        feedback TEXT,
+
+        FOREIGN KEY(user_id) REFERENCES users(id)
 
     )
     """)
@@ -28,18 +46,17 @@ def init_db():
     conn.commit()
     conn.close()
 
-def save_result(question, answer, score, feedback):
+def save_result(user_id, question, answer, score, feedback):
 
     conn = sqlite3.connect("interview.db")
-
     cursor = conn.cursor()
 
     cursor.execute("""
     INSERT INTO interviews
-    (question, answer, score, feedback)
-    VALUES (?, ?, ?, ?)
+    (user_id, question, answer, score, feedback)
+    VALUES (?, ?, ?, ?, ?)
     """,
-    (question, answer, score, feedback))
+    (user_id, question, answer, score, feedback))
 
     conn.commit()
     conn.close()
@@ -112,3 +129,22 @@ def get_latest_interview():
     rows.reverse()
 
     return rows
+
+
+def get_user_results(user_id):
+
+    conn = sqlite3.connect("interview.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    SELECT *
+    FROM interviews
+    WHERE user_id=?
+    ORDER BY id DESC
+    """, (user_id,))
+
+    data = cursor.fetchall()
+
+    conn.close()
+
+    return data
